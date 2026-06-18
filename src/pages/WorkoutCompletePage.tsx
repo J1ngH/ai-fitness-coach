@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useNavigate, useParams, Navigate } from 'react-router-dom'
 import { CheckCircle, TrendingUp } from 'lucide-react'
 import { useWorkoutStore } from '../stores/workoutStore'
 import { usePlanStore } from '../stores/planStore'
@@ -24,8 +24,7 @@ export default function WorkoutCompletePage() {
   }, [])
 
   if (!activeSession) {
-    navigate('/')
-    return null
+    return <Navigate to="/" replace />
   }
 
   // 统计数据

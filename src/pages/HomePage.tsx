@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Navigate } from 'react-router-dom'
 import { Dumbbell, Sparkles, Calendar, User, Coffee } from 'lucide-react'
 import { useUserStore } from '../stores/userStore'
 import { usePlanStore } from '../stores/planStore'
@@ -17,8 +17,7 @@ export default function HomePage() {
   const startSession = useWorkoutStore(s => s.startSession)
 
   if (!profile || !currentPlan) {
-    navigate('/welcome')
-    return null
+    return <Navigate to="/welcome" replace />
   }
 
   // 获取今日相关数据
